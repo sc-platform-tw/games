@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小衣櫥換裝屋</title>
+<meta name="description" content="完成小莓的願望賺零用錢，自己付錢、算找錢，買新衣服幫她換裝打扮。">
+<meta name="game:tags" content="換裝,休閒,益智,算數,單人">
+<meta name="game:added" content="2026-12-02">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;800&display=swap">
+<style>
+/* VOICE: playful, sweet, a toy you pick up and play right away
+   IDEA: a paper-doll dressing room — doll on a little stage, wardrobe drawer beside it
+   PICTURE: the doll in her scene, large, with thumbnails of every piece
+   COLOUR and TYPE: bubblegum pink ground, deep teal for selection, sunflower accent; Fredoka + Noto Sans TC
+   LAYOUT: stage left / wardrobe right; on phones stage on top, wardrobe below */
+:root{color-scheme:light dark;--bg:#ffe3f0;--band:#ff8cc2;--card:#fff;--ink:#3a1630;--soft:#8a5a78;--acc:#ffd23f;--teal:#0f6b74;--line:#f6c6dd;--tint:#fff2f8;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1430;--band:#3a2353;--card:#2a1d40;--ink:#fbe9f4;--soft:#c9a9d6;--teal:#5fd3c9;--line:#46325e;--tint:#221735;--on:#1d1430}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1430;--band:#3a2353;--card:#2a1d40;--ink:#fbe9f4;--soft:#c9a9d6;--teal:#5fd3c9;--line:#46325e;--tint:#221735;--on:#1d1430}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fredoka","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--band);padding:16px max(5vw,16px) 12px}
+.top>div{max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.top p{margin:4px 0 0;color:var(--ink);opacity:.8}
+h2,h3{font-size:17px;margin:4px 0 8px}
+.app{display:grid;gap:18px;padding:18px max(4vw,12px) 36px;max-width:1240px;margin:auto}
+@media(min-width:760px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.stagewrap{position:sticky;top:12px}}
+.stage{aspect-ratio:4/5;width:min(100%,calc(54vh*.8));margin:auto;border-radius:26px;overflow:hidden;border:6px solid var(--card);box-shadow:0 12px 30px rgba(120,30,80,.25)}
+@media(min-width:760px){.stage{width:min(100%,calc(76vh*.8))}}
+#art{width:100%;height:100%;display:block}
+#doll{transform-box:view-box;transform-origin:200px 465px}
+#doll.pop{animation:pop .4s ease}
+@keyframes pop{40%{transform:scale(1.04,.97)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#doll.pop{animation:none}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+button{font:inherit;font-weight:600;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#3a1630}
+.panel{background:var(--card);border-radius:26px;padding:14px clamp(12px,2vw,20px) 18px;box-shadow:0 8px 24px rgba(120,30,80,.12)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px}
+.tabs button{flex:none}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0 14px}
+.it{border-radius:18px;padding:6px 6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;background:var(--tint)}
+.it svg{width:100%;aspect-ratio:1;display:block}
+.it.on{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.note{font-size:14px;color:var(--soft);margin:-6px 0 10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.12)}
+.sw .sub{flex-basis:100%;margin:10px 0 0}
+.sw button.on{outline:3px solid var(--teal);outline-offset:2px}
+.closet{margin-top:18px;border-top:2px dashed var(--line);padding-top:12px}
+.looks{display:flex;gap:12px;overflow-x:auto;padding:8px 6px 4px}
+.look{position:relative;flex:none}
+.look .l{padding:0;width:84px;height:105px;border-radius:14px;overflow:hidden;display:block}
+.look .l svg{width:100%;height:100%;display:block}
+.look .x{position:absolute;top:-8px;right:-8px;width:30px;min-height:30px;height:30px;padding:0;font-size:15px;line-height:1}
+.empty{color:var(--soft);font-size:14px;margin:0}
+[hidden]{display:none!important}
+.top>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wallet{display:flex;align-items:center;gap:8px;border-color:var(--acc);font-size:18px;font-weight:700;flex:none}
+.coin{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 13px/1 "Fredoka",sans-serif;color:#3a1630;border:2px solid rgba(0,0,0,.2);flex:none}
+.c1{background:#e3a76b;width:30px;height:30px}.c5{background:#d9dde3}.c10{background:#c9ced6;width:38px;height:38px}.c50{background:#f2c94c;width:42px;height:42px}.c100{background:#f28b82;border-radius:6px;width:58px;height:32px}
+.wallet .coin{width:28px;height:28px}
+.req{background:var(--card);border-radius:20px;padding:10px 14px;display:grid;gap:6px;box-shadow:0 6px 18px rgba(120,30,80,.1)}
+.rq-top{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.rq-top b{font-size:18px}
+.who{font-size:13px;color:var(--soft)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line)}
+.chips li.ok{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.req button{justify-self:start}.rq-res{margin:0;font-size:17px}.stars{color:#f2a100;letter-spacing:2px}
+.it{position:relative}.it.lock svg{opacity:.45}
+.price{position:absolute;top:4px;right:4px;background:var(--acc);color:#3a1630;font-size:13px;font-weight:700;border-radius:999px;padding:0 7px}
+.stage{position:relative}
+.bubble{position:absolute;left:8%;right:8%;top:5%;background:#fff;color:#3a1630;border-radius:18px;padding:8px 12px;text-align:center;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:1}
+.modal{position:fixed;inset:0;background:rgba(30,10,30,.55);display:grid;place-items:end center;z-index:10}
+.sheet{background:var(--card);color:var(--ink);width:min(100%,470px);max-height:92vh;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 22px}
+@media(min-width:600px){.modal{place-items:center;padding:20px}.sheet{border-radius:24px}}
+.mhead{display:flex;gap:12px;align-items:center}
+.mthumb{width:84px;flex:none;background:var(--tint);border-radius:16px;padding:4px}.mthumb svg{width:100%;aspect-ratio:1;display:block}
+.mhead h2{font-size:22px;margin:0}.mhead p{margin:2px 0}
+.purse,.tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.cbtn{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px}
+.tray .cbtn{padding:4px}
+.tray{min-height:58px;background:var(--tint);border-radius:16px;padding:8px;border:2px dashed var(--line)}
+.step{font-weight:700;color:var(--teal);margin:14px 0 4px}
+.q{display:block;margin:12px 0 0;font-weight:600}
+.q input{font:inherit;font-size:20px;width:5.5em;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink);margin-inline-start:4px}
+.q input:focus{outline:3px solid var(--teal)}
+.fb{font-size:14px;font-weight:600;min-height:1.4em;display:block}.fb.ok{color:var(--teal)}.fb.no{color:#d1345b}
+.hintx{background:var(--tint);border-radius:12px;padding:8px 12px;font-size:15px}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(min-width:760px){.stagewrap{grid-row:span 2}.req,.panel{grid-column:2}}
+.hint{display:none}
+@media(max-width:759px){
+ html,body{height:100%}
+ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+ .top{padding:8px 14px}.top p{display:none}h1{font-size:22px}
+ .app{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 10px 0;width:100%;min-height:0}
+ .stagewrap{display:flex;gap:8px;align-items:stretch;flex:none;height:33dvh;min-height:200px}
+ .req{flex:none;padding:8px 12px;gap:4px}.rq-top b{font-size:16px}.chips li{font-size:13px;padding:2px 8px}.req button{min-height:40px}
+ .top h1{font-size:20px}.wallet{min-height:40px;font-size:16px;padding:0 12px}
+ .stage{height:100%;width:auto;margin:0 auto;border-width:4px;border-radius:18px}
+ .tools{flex-direction:column;flex-wrap:nowrap;margin:0;justify-content:center;width:96px;flex:none}
+ .tools button{padding:0 8px;font-size:14px;width:100%}
+ .panel{flex:1;min-height:0;overflow-y:auto;border-radius:20px 20px 0 0;padding:0 12px 24px;-webkit-overflow-scrolling:touch}
+ .tabs{position:sticky;top:0;z-index:2;background:var(--card);padding:10px 2px 8px;margin:0 -2px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible}
+ .tabs button{padding:0 4px;font-size:15px}
+ .items{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+ .hint{display:block;font-size:13px;color:var(--soft);margin:0 0 4px}
+}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--teal);color:var(--on);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div><div><h1>小衣櫥換裝屋</h1><p>完成小莓的願望賺錢，再用錢買新衣服！</p></div><button id="wallet" class="wallet" type="button" aria-label="打開錢包"></button></div></header>
+<main class="app">
+  <section class="stagewrap">
+    <div class="stage"><div id="bubble" class="bubble" hidden></div><svg id="art" viewBox="0 0 400 500" role="img" aria-label="換裝角色"></svg></div>
+    <div class="tools">
+      <button id="undo" type="button">↶ 上一步</button>
+      <button id="rand" type="button" class="pri">隨機搭配</button>
+      <button id="reset" type="button">重設</button>
+      <button id="save" type="button">收藏造型</button>
+    </div>
+  </section>
+  <section id="req" class="req" aria-live="polite"></section>
+  <section class="panel">
+    <nav id="tabs" class="tabs" role="tablist" aria-label="服裝分類"></nav>
+    <p class="hint">點衣服就能換上；有標價錢的要先買。往下滑還有顏色。</p>
+    <div id="items" class="items"></div>
+    <p id="note" class="note" hidden></p>
+    <div id="colorbox"><h3 id="ctitle">顏色</h3><div id="sw" class="sw"></div></div>
+    <div class="closet"><h2>我的衣櫃</h2><div id="looks" class="looks"></div></div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt" id="sheet"></div></div>
+<script>
+{
+const $=q=>document.querySelector(q);
+const INK='#2b1d2a';
+const mir=p=>{let i=0;return p.replace(/-?\d+(?:\.\d+)?/g,v=>i++%2?v:String(400-+v))};
+const sym=p=>`<path d="${p}"/><path d="${mir(p)}"/>`;
+const sh=(h,p)=>{const n=parseInt(h.slice(1),16);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(p<0?v*(1+p):v+(255-v)*p).toString(16).padStart(2,'0')).join('')};
+const PAL=['#2b1d2a','#5b3a29','#a0522d','#e8b04b','#f4e1b0','#ff6fa8','#ff4d6d','#ff9f43','#ffd23f','#7bd389','#2ec4b6','#4d96ff','#8b6cf2','#c9b6ff','#ffffff','#8a8a99'];
+const SKINS=[['#fff1e6','白皙'],['#ffe0cc','淺膚'],['#f5c6a5','自然'],['#e8b48a','小麥'],['#d99a6c','蜜糖'],['#b87650','焦糖'],['#8d5524','可可'],['#5c3a21','深可可']];
+const EYES=[['#2b1d2a','黑色'],['#5b3a29','深棕'],['#9a6324','琥珀'],['#3f7cc7','藍色'],['#5fc3e4','冰藍'],['#3e9b5f','綠色'],['#8b6cf2','紫色'],['#d14d7a','粉紅'],['#8a8a99','灰色'],['#d4a017','金色']];
+
+const body=k=>`<g stroke="${k}" stroke-width="18" stroke-linecap="round" fill="none">${sym('M163 186 Q142 240 147 298')}</g>
+<g stroke="${k}" stroke-width="20" stroke-linecap="round" fill="none">${sym('M187 288 L185 448')}</g>
+<g fill="${k}"><circle cx="147" cy="304" r="10"/><circle cx="253" cy="304" r="10"/><ellipse cx="180" cy="457" rx="13" ry="7"/><ellipse cx="220" cy="457" rx="13" ry="7"/>
+<path d="M160 178 Q200 170 240 178 L231 292 L169 292Z"/><rect x="189" y="148" width="22" height="34" rx="6"/>
+<circle cx="151" cy="116" r="9"/><circle cx="249" cy="116" r="9"/><circle cx="200" cy="110" r="50"/></g>`;
+
+const BANGS='M148 112 Q148 54 200 54 Q252 54 252 112 Q244 90 226 84 L220 96 Q206 84 192 86 L186 98 Q174 86 160 92 Q152 100 148 112Z';
+const shine=c=>`<path d="M172 66 Q200 57 228 66" stroke="${sh(c,.35)}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`;
+const CAP='M150 102 Q150 54 200 54 Q250 54 250 102Z';
+const dots=(pts,r,c)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const HAIR=[
+ {n:'長直髮',b:c=>`<path d="M146 108 Q144 50 200 50 Q256 50 254 108 L264 268 Q200 288 136 268Z" fill="${c}"/>`,f:c=>`<path d="${BANGS}" fill="${c}"/>`+shine(c)},
+ {n:'鮑伯頭',b:c=>`<path d="M144 106 Q142 50 200 50 Q258 50 256 106 L258 172 Q200 186 142 172Z" fill="${c}"/>`,f:c=>`<path d="M148 120 Q146 54 200 54 Q254 54 252 120 Q246 82 198 78 Q176 98 148 120Z" fill="${c}"/>`+shine(c)},
+ {n:'雙馬尾',b:c=>`<g fill="${c}"><path d="${CAP}"/>${sym('M152 90 Q110 120 120 200 Q126 252 146 266 Q136 200 160 118Z')}</g>`,f:c=>`<path d="${BANGS}" fill="${c}"/>`+dots([[152,94],[248,94]],7,'#ff4d6d')+shine(c)},
+ {n:'丸子頭',b:c=>`<path d="${CAP}" fill="${c}"/><circle cx="200" cy="48" r="25" fill="${c}"/><path d="M180 66 Q200 74 220 66" stroke="${sh(c,-.25)}" stroke-width="4" fill="none"/>`,f:c=>`<path d="${BANGS}" fill="${c}"/>`+shine(c)},
+ {n:'蓬蓬捲髮',b:c=>dots([[150,80],[172,60],[200,52],[228,60],[250,80],[260,108],[262,140],[256,172],[140,108],[138,140],[144,172],[200,80]],23,c),f:c=>dots([[164,84],[187,76],[213,76],[236,84]],14,c)},
+ {n:'俏麗短髮',b:c=>`<path d="M148 108 Q146 54 200 54 Q254 54 252 108 L248 126 L152 126Z" fill="${c}"/>`,f:c=>`<path d="M148 112 Q150 56 204 56 Q252 58 252 106 Q232 74 196 80 Q170 86 148 112Z" fill="${c}"/>`+shine(c)}
+];
+
+const eye=(x,e)=>`<ellipse cx="${x}" cy="116" rx="5.5" ry="7.5" fill="${e}"/><circle cx="${x}" cy="117" r="2.6" fill="${INK}" opacity=".75"/><circle cx="${x+2}" cy="113" r="2" fill="#fff"/>`;
+const bigEye=(x,e)=>`<ellipse cx="${x}" cy="116" rx="7" ry="9.5" fill="${e}"/><circle cx="${x}" cy="117" r="3.4" fill="${INK}" opacity=".75"/><circle cx="${x+2.5}" cy="112" r="2.6" fill="#fff"/>`;
+const ln=(d,w=3)=>`<path d="${d}" stroke="${INK}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const arcUp=x=>ln(`M${x-6} 118 Q${x} 109 ${x+6} 118`);
+const arcDn=x=>ln(`M${x-6} 114 Q${x} 121 ${x+6} 114`);
+const blush=o=>`<g fill="#ff7a9c" opacity="${o}"><ellipse cx="171" cy="131" rx="9" ry="5"/><ellipse cx="229" cy="131" rx="9" ry="5"/></g>`;
+const smile=ln('M189 134 Q200 145 211 134');
+const FACES=[
+ {n:'微笑',d:e=>eye(182,e)+eye(218,e)+blush(.45)+smile},
+ {n:'大笑',d:e=>arcUp(182)+arcUp(218)+blush(.55)+`<path d="M187 133 Q200 152 213 133Z" fill="#c2405a" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`},
+ {n:'眨眼',d:e=>eye(182,e)+arcUp(218)+blush(.5)+ln('M190 134 Q202 144 212 132')},
+ {n:'驚訝',d:e=>bigEye(182,e)+bigEye(218,e)+blush(.3)+`<ellipse cx="200" cy="139" rx="5" ry="6.5" fill="#c2405a" stroke="${INK}" stroke-width="2"/>`},
+ {n:'害羞',d:e=>arcDn(182)+arcDn(218)+blush(.8)+ln('M192 137 Q196 134 200 137 Q204 140 208 137',2.5)},
+ {n:'酷酷',d:e=>`<g fill="${INK}"><path d="M168 108 L196 108 Q196 124 182 124 Q168 124 168 108Z"/><path d="M204 108 L232 108 Q232 124 218 124 Q204 124 204 108Z"/></g>`+ln('M196 110 L204 110')+blush(.3)+ln('M192 137 Q202 140 210 134')}
+];
+
+const TORSO='M158 176 Q200 168 242 176 L235 294 L165 294Z';
+const longSleeve=c=>`<g stroke="${c}" stroke-width="24" stroke-linecap="round" fill="none">${sym('M165 186 Q143 240 147 288')}</g>`;
+const shortSleeve='M162 177 L139 214 L157 224 L172 196Z';
+const TOPS=[
+ {n:'T恤',d:c=>`<g fill="${c}">${sym(shortSleeve)}<path d="${TORSO}"/></g><path d="M186 173 Q200 186 214 173" stroke="${sh(c,-.25)}" stroke-width="3" fill="none"/><path d="M190 225 l10 -12 l10 12 l-10 12Z" fill="${sh(c,.45)}"/>`},
+ {n:'細肩背心',d:c=>`<path d="M174 178 L182 178 Q200 200 218 178 L226 178 L236 294 L164 294Z" fill="${c}"/><path d="M168 284 L232 284" stroke="${sh(c,-.2)}" stroke-width="4"/>`},
+ {n:'高領毛衣',d:c=>longSleeve(c)+`<g stroke="${sh(c,-.2)}" stroke-width="24">${sym('M147 282 L147 294')}</g><path d="${TORSO}" fill="${c}"/><path d="M165 282 L235 282 L235 294 L165 294Z" fill="${sh(c,-.2)}"/><rect x="185" y="160" width="30" height="20" rx="7" fill="${sh(c,-.2)}"/><g stroke="${sh(c,-.12)}" stroke-width="2">${sym('M185 200 L180 270')}<path d="M200 200 L200 270"/></g>`},
+ {n:'襯衫',d:c=>`<g fill="${c}">${sym(shortSleeve)}<path d="${TORSO}"/></g><g fill="#fff" stroke="${sh(c,-.3)}" stroke-width="1.5">${sym('M186 172 L200 192 L180 198Z')}</g><path d="M200 192 L200 292" stroke="${sh(c,-.25)}" stroke-width="2"/>${dots([[200,210],[200,232],[200,254],[200,276]],3,sh(c,-.35))}`},
+ {n:'帽T',d:c=>`<path d="M166 182 Q200 156 234 182 Q200 200 166 182Z" fill="${sh(c,-.25)}"/>`+longSleeve(c)+`<path d="${TORSO}" fill="${c}"/><path d="M176 248 L224 248 L230 280 L170 280Z" fill="${sh(c,-.15)}"/><g stroke="#fff" stroke-width="2.5" stroke-linecap="round">${sym('M192 186 L190 214')}</g>`},
+ {n:'公主洋裝',one:true,d:c=>`<g fill="${sh(c,.15)}"><circle cx="163" cy="187" r="15"/><circle cx="237" cy="187" r="15"/></g><path d="M162 176 Q200 168 238 176 L230 262 L170 262Z" fill="${c}"/><path d="M170 258 L126 380 Q200 398 274 380 L230 258Z" fill="${c}"/><path d="M130 372 Q148 384 165 376 Q183 388 200 378 Q217 388 235 376 Q252 384 270 372" stroke="${sh(c,.5)}" stroke-width="4" fill="none"/><rect x="168" y="252" width="64" height="10" rx="5" fill="${sh(c,-.25)}"/><circle cx="200" cy="257" r="7" fill="${sh(c,-.35)}"/>`}
+];
+
+const HIP=c=>`<path d="M164 284 L236 284 L238 320 L162 320Z" fill="${c}"/>`;
+const band=c=>`<path d="M165 283 L235 283 L235 292 L165 292Z" fill="${sh(c,-.22)}"/>`;
+const BOTS=[
+ {n:'百褶短裙',d:c=>`<path d="M165 284 L144 350 Q200 362 256 350 L235 284Z" fill="${c}"/><g stroke="${sh(c,-.2)}" stroke-width="2">${sym('M178 294 L166 354')}${sym('M190 294 L186 358')}</g>`+band(c)},
+ {n:'長褲',d:c=>`<g stroke="${c}" stroke-width="27">${sym('M186 300 L184 442')}</g>`+HIP(c)+band(c)+`<g stroke="${sh(c,-.18)}" stroke-width="2">${sym('M190 320 L188 440')}</g>`},
+ {n:'短褲',d:c=>`<g stroke="${c}" stroke-width="28">${sym('M186 300 L184 338')}</g>`+HIP(c)+band(c)},
+ {n:'蓬蓬紗裙',d:c=>`<path d="M165 284 L235 284 L274 336 Q200 354 126 336Z" fill="${sh(c,.35)}"/><path d="M165 284 L235 284 L260 322 Q200 336 140 322Z" fill="${c}"/><path d="M128 336 Q145 346 163 340 Q181 350 200 342 Q219 350 237 340 Q255 346 272 336" stroke="${sh(c,.6)}" stroke-width="3" fill="none"/>`+band(c)},
+ {n:'長裙',d:c=>`<path d="M165 284 L136 434 Q200 448 264 434 L235 284Z" fill="${c}"/><g stroke="${sh(c,-.15)}" stroke-width="2" fill="none">${sym('M182 296 Q170 370 164 438')}</g>`+band(c)}
+];
+
+const FOOT='M168 449 Q164 462 171 465 L196 465 Q200 456 192 449Z';
+const both=(d,f)=>`<path d="${d}" fill="${f}"/><path d="${mir(d)}" fill="${f}"/>`;
+const SHOES=[
+ {n:'運動鞋',d:c=>both(FOOT,c)+both('M164 462 L198 462 L198 468 L164 468Z','#fff')+`<g stroke="${sh(c,-.35)}" stroke-width="2">${sym('M180 452 L188 452')}${sym('M178 456 L188 456')}</g>`},
+ {n:'長靴',d:c=>both('M173 398 L196 398 L197 452 Q203 467 192 467 L168 467 Q163 456 172 450Z',c)+both('M171 396 L198 396 L198 408 L171 408Z',sh(c,-.25))},
+ {n:'瑪莉珍鞋',d:c=>both(FOOT,c)+`<g stroke="${c}" stroke-width="4" stroke-linecap="round">${sym('M176 446 L196 446')}</g>${dots([[194,446],[206,446]],2.5,'#fff')}`},
+ {n:'涼鞋',d:c=>both('M164 463 L198 463 L198 468 L164 468Z',sh(c,-.2))+`<g stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none">${sym('M172 453 L193 453')}${sym('M178 445 L184 462')}</g>`},
+ {n:'赤腳',d:()=>''}
+];
+
+const ACC=[
+ {n:'蝴蝶結',vb:'210 44 55 52',d:a=>`<path d="M236 70 L219 57 L219 83Z M236 70 L253 57 L253 83Z" fill="${a}"/><circle cx="236" cy="70" r="5.5" fill="${sh(a,-.25)}"/>`},
+ {n:'皇冠',vb:'164 16 72 48',d:a=>`<path d="M172 60 L176 30 L188 46 L200 24 L212 46 L224 30 L228 60Z" fill="#ffd23f" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="200" cy="50" r="5" fill="${a}"/>`},
+ {n:'圓眼鏡',vb:'160 98 80 36',d:()=>`<g stroke="${INK}" stroke-width="2.5" fill="#fff" fill-opacity=".25"><circle cx="182" cy="116" r="12"/><circle cx="218" cy="116" r="12"/></g>`+ln('M194 115 Q200 111 206 115',2.5)},
+ {n:'貝雷帽',vb:'130 28 136 64',d:a=>`<ellipse cx="198" cy="62" rx="60" ry="19" fill="${a}" transform="rotate(-8 198 62)"/><path d="M204 44 L208 36" stroke="${sh(a,-.3)}" stroke-width="4" stroke-linecap="round"/>`},
+ {n:'項鍊',vb:'174 168 52 36',d:a=>`<path d="M184 176 Q200 198 216 176" stroke="#f2c14e" stroke-width="2.5" fill="none"/><path d="M200 188 l6 6 l-6 7 l-6 -7Z" fill="${a}"/>`},
+ {n:'斜背包',vb:'140 172 100 146',d:a=>`<path d="M232 180 L176 288" stroke="${sh(a,-.3)}" stroke-width="4"/><rect x="150" y="282" width="38" height="30" rx="7" fill="${a}"/><path d="M150 292 Q169 302 188 292" stroke="${sh(a,-.3)}" stroke-width="2" fill="none"/><circle cx="169" cy="298" r="3" fill="#ffd23f"/>`},
+ {n:'耳機',vb:'132 32 136 104',d:a=>`<path d="M146 112 Q146 40 200 40 Q254 40 254 112" stroke="#3a3348" stroke-width="7" fill="none"/>${both('M138 100 Q138 96 142 96 L154 96 L154 130 L142 130 Q138 130 138 126Z',a)}`},
+ {n:'星星魔杖',vb:'238 228 60 84',d:a=>`<path d="M254 304 L282 252" stroke="${sh(a,-.3)}" stroke-width="6" stroke-linecap="round"/><path d="M254 304 L282 252" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M284 232 L289 244 L302 245 L292 253 L295 266 L284 259 L273 266 L276 253 L266 245 L279 244Z" fill="#ffd23f" stroke="${a}" stroke-width="2" stroke-linejoin="round"/>`}
+];
+
+const stars=[[40,50],[90,120],[150,40],[330,70],[370,150],[260,30],[60,210],[350,250],[30,330],[300,200],[120,180]];
+const BGS=[
+ {n:'粉紅房間',d:()=>`<rect width="400" height="500" fill="#ffd6e7"/><rect y="396" width="400" height="104" fill="#e8b48a"/><path d="M0 396 L400 396" stroke="#c98d63" stroke-width="6"/><rect x="34" y="70" width="92" height="114" rx="8" fill="#bde7ff" stroke="#fff" stroke-width="8"/><path d="M80 70 L80 184 M34 127 L126 127" stroke="#fff" stroke-width="5"/><rect x="300" y="330" width="40" height="66" rx="6" fill="#ff8cc2"/>${dots([[310,318],[330,312],[320,300]],16,'#7bd389')}`},
+ {n:'公園',d:()=>`<rect width="400" height="500" fill="#a8e2ff"/><rect y="380" width="400" height="120" fill="#7fcf86"/><rect x="58" y="250" width="20" height="140" fill="#9a6a45"/>${dots([[46,240],[90,240],[68,206],[68,256]],34,'#4fae63')}${dots([[300,80],[328,70],[354,82],[326,92]],20,'#fff')}${dots([[330,400],[350,420],[110,430],[370,452]],6,'#ffd23f')}`},
+ {n:'海邊',d:()=>`<rect width="400" height="500" fill="#9be3ff"/><circle cx="320" cy="90" r="40" fill="#ffd23f"/><rect y="300" width="400" height="100" fill="#3fb7d6"/><path d="M0 330 Q25 320 50 330 T100 330 T150 330 T200 330 T250 330 T300 330 T350 330 T400 330" stroke="#bff0ff" stroke-width="4" fill="none"/><path d="M0 392 Q100 372 200 390 T400 384 L400 500 L0 500Z" fill="#ffe3a3"/><path d="M58 450 l8 -14 l8 14Z" fill="#ff8a65"/>`},
+ {n:'夜空',d:()=>`<rect width="400" height="500" fill="#1c1840"/>${dots(stars,2.5,'#fff7c2')}<circle cx="318" cy="96" r="34" fill="#fff4c4"/><circle cx="334" cy="84" r="30" fill="#1c1840"/><rect y="400" width="400" height="100" fill="#2c2660"/>`},
+ {n:'伸展台',d:()=>`<rect width="400" height="500" fill="#2d1b3d"/><path d="M150 0 L250 0 L330 470 L70 470Z" fill="#fff" opacity=".12"/><ellipse cx="200" cy="470" rx="150" ry="26" fill="#5b3a74"/>${dots([[30,40],[80,40],[130,40],[270,40],[320,40],[370,40]],8,'#ffd23f')}`},
+ {n:'糖果條紋',d:()=>`<rect width="400" height="500" fill="#fff0f6"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i*50}" width="25" height="500" fill="#ffc2dc"/>`).join('')}<rect y="410" width="400" height="90" fill="#c9b6ff"/>`}
+];
+
+const CATS=[
+ {k:'hair',n:'髮型',items:HAIR,col:1,vb:'126 16 148 184'},
+ {k:'face',n:'臉蛋',items:FACES,vb:'146 64 108 98'},
+ {k:'top',n:'上衣',items:TOPS,col:1,vb:'112 150 176 252'},
+ {k:'bottom',n:'下身',items:BOTS,col:1,vb:'120 272 160 180'},
+ {k:'shoes',n:'鞋子',items:SHOES,col:1,vb:'152 392 96 80'},
+ {k:'acc',n:'配件',items:ACC,col:1,multi:1},
+ {k:'bg',n:'背景',items:BGS,vb:'0 0 400 500'}
+];
+const DEF={skin:2,eyeC:'#2b1d2a',hair:0,hairC:'#5b3a29',face:0,top:0,topC:'#ff6fa8',bottom:0,bottomC:'#4d96ff',shoes:0,shoesC:'#ffffff',acc:[0],accC:'#ff4d6d',bg:0};
+
+const PRICE={hair:[0,35,40,45,60,0],face:[0,0,0,0,0,0],top:[0,0,55,45,65,120],bottom:[0,0,30,70,55],shoes:[0,75,48,32,0],acc:[0,99,28,42,36,58,85,110],bg:[0,40,60,80,100,50]};
+const DEN=[100,50,10,5,1];
+const total=w=>DEN.reduce((a,d)=>a+d*(w[d]||0),0);
+const addMoney=(w,amt)=>{for(const d of DEN){const n=Math.floor(amt/d);w[d]=(w[d]||0)+n;amt-=n*d}};
+const coin=d=>`<span class="coin c${d}" aria-hidden="true">${d}</span>`;
+const PINK=['#ff6fa8','#ff4d6d'],BLUE=['#4d96ff','#2ec4b6'];
+const has=(s,i)=>s.acc.includes(i),one=s=>TOPS[s.top].one,bot=(s,a)=>!one(s)&&a.includes(s.bottom);
+const REQS=[
+ {t:'在房間裡喝下午茶',c:[['在粉紅房間',s=>s.bg===0],['穿裙子或洋裝',s=>one(s)||[0,3,4].includes(s.bottom)],['戴蝴蝶結',s=>has(s,0)]]},
+ {t:'去海邊玩水',c:[['背景是海邊',s=>s.bg===2],['穿短褲',s=>bot(s,[2])],['穿涼鞋',s=>s.shoes===3]]},
+ {t:'參加城堡舞會',c:[['穿公主洋裝',s=>s.top===5],['戴皇冠',s=>has(s,1)],['穿瑪莉珍鞋',s=>s.shoes===2]]},
+ {t:'冬天出門不怕冷',c:[['穿毛衣或帽T',s=>[2,4].includes(s.top)],['穿長褲或長裙',s=>bot(s,[1,4])],['穿長靴',s=>s.shoes===1]]},
+ {t:'晚上看星星許願',c:[['背景是夜空',s=>s.bg===3],['拿星星魔杖',s=>has(s,7)],['驚訝的表情',s=>s.face===3]]},
+ {t:'背包包上學去',c:[['穿襯衫',s=>s.top===3],['穿百褶短裙',s=>bot(s,[0])],['背斜背包',s=>has(s,5)]]},
+ {t:'走伸展台當模特兒',c:[['背景是伸展台',s=>s.bg===4],['戴圓眼鏡',s=>has(s,2)],['酷酷的表情',s=>s.face===5]]},
+ {t:'到公園野餐',c:[['背景是公園',s=>s.bg===1],['開心地笑',s=>[0,1].includes(s.face)],['綁丸子頭或雙馬尾',s=>[2,3].includes(s.hair)]]},
+ {t:'今天是粉紅色日',c:[['粉紅色系上衣',s=>PINK.includes(s.topC)],['粉紅色系下身',s=>one(s)||PINK.includes(s.bottomC)],['戴蝴蝶結',s=>has(s,0)]]},
+ {t:'去操場跑步',c:[['穿T恤',s=>s.top===0],['穿短褲',s=>bot(s,[2])],['穿運動鞋',s=>s.shoes===0]]},
+ {t:'戴耳機聽音樂',c:[['戴耳機',s=>has(s,6)],['穿帽T',s=>s.top===4],['背景是糖果條紋',s=>s.bg===5]]},
+ {t:'穿藍色系出門',c:[['藍色系上衣',s=>BLUE.includes(s.topC)],['穿長褲',s=>bot(s,[1])],['長直髮',s=>s.hair===0]]}
+];
+let G={bought:[],wallet:{100:0,50:1,10:1,5:0,1:0},req:8,res:null};
+try{const g=JSON.parse(localStorage.getItem('sc-games:dress-up-closet:game')||'null');if(g)G=Object.assign(G,g)}catch(e){}
+const owns=(k,i)=>!PRICE[k][i]||G.bought.includes(k+':'+i);
+const sanitize=s=>{for(const k of['hair','top','bottom','shoes','bg'])if(!owns(k,s[k]))s[k]=0;s.acc=s.acc.filter(i=>owns('acc',i));return s};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=clone(DEF),tab='hair',hist=[],looks=[];
+try{looks=JSON.parse(localStorage.getItem('sc-games:dress-up-closet:looks')||'[]');const s=JSON.parse(localStorage.getItem('sc-games:dress-up-closet:now')||'null');if(s)S=Object.assign(clone(DEF),s);if(S.skin>=SKINS.length)S.skin=2}catch(e){}
+sanitize(S);
+
+const scene=(s,anim)=>{
+ const H=HAIR[s.hair],T=TOPS[s.top],sk=SKINS[s.skin][0];
+ return BGS[s.bg].d()+`<ellipse cx="200" cy="470" rx="62" ry="9" fill="#000" opacity=".15"/><g id="doll"${anim?' class="pop"':''}>`+
+  H.b(s.hairC)+body(sk)+SHOES[s.shoes].d(s.shoesC)+(T.one?'':BOTS[s.bottom].d(s.bottomC))+T.d(s.topC)+
+  FACES[s.face].d(s.eyeC)+H.f(s.hairC)+s.acc.map(i=>ACC[i].d(s.accC)).join('')+'</g>';
+};
+const thumb=(c,i)=>{
+ const it=c.items[i],sk=SKINS[S.skin][0];let g;
+ if(c.k==='hair')g=it.b(S.hairC)+`<circle cx="200" cy="110" r="50" fill="${sk}"/>`+FACES[S.face].d(S.eyeC)+it.f(S.hairC);
+ else if(c.k==='face')g=`<circle cx="200" cy="110" r="50" fill="${sk}"/>`+it.d(S.eyeC);
+ else if(c.k==='shoes')g=`<g fill="${sk}"><rect x="176" y="392" width="19" height="62"/><rect x="205" y="392" width="19" height="62"/><ellipse cx="180" cy="457" rx="13" ry="7"/><ellipse cx="220" cy="457" rx="13" ry="7"/></g>`+it.d(S.shoesC);
+ else if(c.k==='acc')g=it.d(S.accC);
+ else if(c.k==='bg')g=it.d();
+ else g=it.d(S[c.k+'C']);
+ return `<svg viewBox="${it.vb||c.vb}" aria-hidden="true">${g}</svg>`;
+};
+const cat=()=>CATS.find(c=>c.k===tab);
+const isOn=(c,i)=>c.multi?S.acc.includes(i):S[c.k]===i;
+
+function drawPanel(){
+ $('#tabs').innerHTML=CATS.map(c=>`<button type="button" role="tab" data-t="${c.k}" aria-selected="${c.k===tab}">${c.n}</button>`).join('');
+ const c=cat();
+ $('#items').innerHTML=c.items.map((it,i)=>{const o=owns(c.k,i);return `<button type="button" class="it${isOn(c,i)?' on':''}${o?'':' lock'}" data-i="${i}" ${o?`aria-pressed="${isOn(c,i)}"`:`aria-label="${it.n}，$${PRICE[c.k][i]}，還沒買"`}>${thumb(c,i)}<span>${it.n}</span>${o?'':`<span class="price">$${PRICE[c.k][i]}</span>`}</button>`}).join('');
+ const note=$('#note');
+ if(c.k==='bottom'&&TOPS[S.top].one){note.hidden=false;note.textContent='現在穿的是洋裝，選一件下身會自動換回 T 恤。'}
+ else if(c.k==='face'){note.hidden=false;note.textContent='先選表情，再往下滑挑膚色和眼睛顏色。'}
+ else if(c.k==='acc'){note.hidden=false;note.textContent='配件可以同時戴好幾個，再點一次就拿下來。'}
+ else note.hidden=true;
+ const box=$('#colorbox');
+ if(c.k==='face'){box.hidden=false;$('#ctitle').textContent='膚色';$('#sw').innerHTML=SKINS.map(([v,n],i)=>`<button type="button" data-skin="${i}" class="${S.skin===i?'on':''}" style="background:${v}" aria-label="膚色 ${n}" title="${n}"></button>`).join('')+'<h3 class="sub">眼睛顏色</h3>'+EYES.map(([v,n])=>`<button type="button" data-eye="${v}" class="${S.eyeC===v?'on':''}" style="background:${v}" aria-label="眼睛 ${n}" title="${n}"></button>`).join('')}
+ else if(c.col){box.hidden=false;$('#ctitle').textContent=c.n+'顏色';const cur=S[c.k+'C'];$('#sw').innerHTML=PAL.map(v=>`<button type="button" data-c="${v}" class="${cur===v?'on':''}" style="background:${v}" aria-label="顏色 ${v}"></button>`).join('')}
+ else box.hidden=true;
+ $('#undo').disabled=!hist.length;
+}
+function drawLooks(){
+ $('#looks').innerHTML=looks.length?looks.map((s,i)=>`<div class="look"><button type="button" class="l" data-load="${i}" aria-label="穿上造型 ${i+1}"><svg viewBox="0 0 400 500">${scene(Object.assign(clone(DEF),s))}</svg></button><button type="button" class="x" data-del="${i}" aria-label="刪除造型 ${i+1}">×</button></div>`).join(''):'<p class="empty">還沒有收藏。搭出喜歡的造型後，按「收藏造型」放進衣櫃。</p>';
+}
+function persist(){try{localStorage.setItem('sc-games:dress-up-closet:game',JSON.stringify(G));localStorage.setItem('sc-games:dress-up-closet:now',JSON.stringify(S));localStorage.setItem('sc-games:dress-up-closet:looks',JSON.stringify(looks))}catch(e){}}
+function draw(anim){$('#art').innerHTML=scene(S,anim);drawPanel();drawReq();drawWallet();persist()}
+function push(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
+
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;drawPanel()});
+$('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=CATS.findIndex(c=>c.k===tab),n=(i+(e.key==='ArrowRight'?1:-1)+CATS.length)%CATS.length;tab=CATS[n].k;drawPanel();$(`[data-t="${tab}"]`).focus()});
+$('#items').addEventListener('click',e=>{
+ const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,c=cat();if(!owns(c.k,i)){openShop(c.k,i);return}push();
+ if(c.multi){const j=S.acc.indexOf(i);j<0?S.acc.push(i):S.acc.splice(j,1)}
+ else{S[c.k]=i;if(c.k==='bottom'&&TOPS[S.top].one)S.top=0}
+ draw(true);
+});
+$('#sw').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;push();
+ if(b.dataset.skin)S.skin=+b.dataset.skin;else if(b.dataset.eye)S.eyeC=b.dataset.eye;else S[tab+'C']=b.dataset.c;
+ draw(true);
+});
+const rnd=n=>Math.floor(Math.random()*n),rc=()=>PAL[rnd(PAL.length)];
+$('#rand').addEventListener('click',()=>{
+ push();const hairCs=['#2b1d2a','#5b3a29','#a0522d','#e8b04b','#f4e1b0','#ff6fa8','#8b6cf2','#2ec4b6'];
+ const ro=k=>{const a=PRICE[k].map((p,i)=>i).filter(i=>owns(k,i));return a[rnd(a.length)]};
+ Object.assign(S,{hair:ro('hair'),hairC:hairCs[rnd(hairCs.length)],face:rnd(FACES.length),eyeC:EYES[rnd(EYES.length)][0],top:ro('top'),topC:rc(),bottom:ro('bottom'),bottomC:rc(),shoes:ro('shoes'),shoesC:rc(),accC:rc(),bg:ro('bg')});
+ S.acc=[...new Set([ro('acc'),ro('acc')])].slice(0,rnd(3));
+ draw(true);toast('換好囉！');
+});
+$('#reset').addEventListener('click',()=>{push();const sk=S.skin;S=clone(DEF);S.skin=sk;draw(true)});
+$('#undo').addEventListener('click',()=>{if(!hist.length)return;S=JSON.parse(hist.pop());draw(true)});
+$('#save').addEventListener('click',()=>{if(looks.length>=12){toast('衣櫃滿了，先刪掉一套吧');return}looks.push(clone(S));persist();drawLooks();toast('已收藏到衣櫃！')});
+$('#looks').addEventListener('click',e=>{
+ const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]');
+ if(d){looks.splice(+d.dataset.del,1);persist();drawLooks();return}
+ if(l){push();S=sanitize(Object.assign(clone(DEF),clone(looks[+l.dataset.load])));draw(true);toast('換上收藏的造型')}
+});
+
+function drawWallet(){$('#wallet').innerHTML=`<span class="coin c50" aria-hidden="true"></span>$${total(G.wallet)}`}
+function drawReq(){
+ const el=$('#req');
+ if(G.res){const R=G.res;el.innerHTML=`<div class="rq-top"><span class="who">小莓說</span><b>${R.msg}</b></div><p class="rq-res"><span class="stars">${'★'.repeat(R.n)}${'☆'.repeat(R.m-R.n)}</span> 得到 <b>$${R.pay}</b>，錢包現在有 <b>$${total(G.wallet)}</b></p><button type="button" class="pri" data-act="next">下一個願望</button>`;return}
+ const q=REQS[G.req],ok=q.c.map(([,f])=>f(S));
+ el.innerHTML=`<div class="rq-top"><span class="who">小莓的願望</span><b>${q.t}</b></div><ul class="chips">${q.c.map(([t],i)=>`<li class="${ok[i]?'ok':''}">${ok[i]?'✓':'○'} ${t}</li>`).join('')}</ul><button type="button" class="pri" data-act="show">給她看看</button>`;
+}
+let bt;function bubble(m){const b=$('#bubble');b.textContent=m;b.hidden=false;clearTimeout(bt);bt=setTimeout(()=>b.hidden=true,2600)}
+$('#req').addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]');if(!a)return;
+ if(a.dataset.act==='show'){
+  const q=REQS[G.req],n=q.c.filter(([,f])=>f(S)).length,m=q.c.length;
+  const pay=n===0?5:n*15+(n===m?10:0);
+  const msg=n===m?'哇！我超喜歡！':n>=2?'還不錯耶，謝謝你！':n===1?'嗯……有一點點像。':'好像不是我想要的耶……';
+  addMoney(G.wallet,pay);G.res={n,m,pay,msg};bubble(`${msg} +$${pay}`);draw(true);
+ }else{let k;do{k=rnd(REQS.length)}while(k===G.req);G.req=k;G.res=null;draw(false)}
+});
+let shop=null;
+const trayT=()=>total(shop.tray);
+function openShop(k,i){const p=PRICE[k][i];shop={k,i,p,W:total(G.wallet),tray:{},step:total(G.wallet)>=p?'pay':'short',tries:0};drawShop();$('#modal').hidden=false;setTimeout(()=>{const f=$('#sheet input')||$('#sheet button');f&&f.focus()},30)}
+function closeShop(){$('#modal').hidden=true;shop=null}
+function drawShop(){
+ const c=CATS.find(x=>x.k===shop.k),it=c.items[shop.i],{p:P,W}=shop,X=trayT();
+ let o=`<div class="mhead"><div class="mthumb">${thumb(c,shop.i)}</div><div><h2 id="mt">${it.n}</h2><p>價錢 <b>$${P}</b></p><p>你的錢包有 <b>$${W}</b></p></div></div>`;
+ if(shop.step==='short')o+=`<p class="step">錢不夠買耶！</p><label class="q">算算看，還差多少錢？ $<input id="a1" inputmode="numeric" autocomplete="off"></label><span id="f1" class="fb"></span><p id="hx" class="hintx" hidden></p><div class="mbtns"><button type="button" class="pri" data-go="short">算好了</button><button type="button" data-go="close">先不買</button></div>`;
+ if(shop.step==='pay'){
+  const left=d=>(G.wallet[d]||0)-(shop.tray[d]||0);
+  const tr=DEN.flatMap(d=>Array(shop.tray[d]||0).fill(d));
+  o+=`<p class="step">第 1 步：從錢包拿錢放到櫃台</p><p style="margin:0;font-size:14px;color:var(--soft)">點錢包裡的錢放上櫃台，點櫃台上的錢可以拿回來。</p>
+  <div class="purse">${DEN.filter(d=>left(d)>0).map(d=>`<button type="button" class="cbtn" data-add="${d}" aria-label="拿出 ${d} 元">${coin(d)}<span>× ${left(d)}</span></button>`).join('')||'<span>錢包空了</span>'}</div>
+  <div class="tray" aria-label="櫃台">${tr.length?tr.map(d=>`<button type="button" class="cbtn" data-rem="${d}" aria-label="拿回 ${d} 元">${coin(d)}</button>`).join(''):'<span style="color:var(--soft)">櫃台上還沒有錢</span>'}</div>
+  <p>你拿出了 <b>$${X}</b>${X<P?`，還不夠付 $${P} 喔`:'，夠付了！'}</p>
+  <div class="mbtns"><button type="button" class="pri" data-go="ask" ${X<P?'disabled':''}>付錢</button><button type="button" data-go="close">先不買</button></div>`;
+ }
+ if(shop.step==='ask')o+=`<p class="step">第 2 步：買之前先算好</p><p style="margin:0">你原本有 <b>$${W}</b>，拿出了 <b>$${X}</b>，${it.n}是 <b>$${P}</b>。</p>
+  <label class="q">老闆要找你多少錢？ $<input id="a1" inputmode="numeric" autocomplete="off"></label><span id="f1" class="fb"></span>
+  <label class="q">買完以後，錢包會剩多少錢？ $<input id="a2" inputmode="numeric" autocomplete="off"></label><span id="f2" class="fb"></span>
+  <p id="hx" class="hintx" hidden></p>
+  <div class="mbtns"><button type="button" class="pri" data-go="check">算好了</button><button type="button" data-go="back">重新拿錢</button></div>`;
+ if(shop.step==='done'){const ch=shop.paid-P,chs=[];let a=ch;for(const d of DEN)while(a>=d){chs.push(d);a-=d}
+  o+=`<p class="step">買到了！答對了！</p><p>付了 <b>$${shop.paid}</b>，老闆找你 <b>$${ch}</b>，錢包剩下 <b>$${total(G.wallet)}</b>。</p>${chs.length?`<div class="purse"><span>找回來的錢：</span>${chs.map(coin).join('')}</div>`:'<p>剛剛好，不用找錢！</p>'}<div class="mbtns"><button type="button" class="pri" data-go="wear">穿上它</button></div>`;}
+ $('#sheet').innerHTML=o;
+}
+const val=id=>{const v=$(id).value.trim().replace(/[^0-9]/g,'');return v===''?NaN:+v};
+const mark=(id,ok)=>{const f=$(id);f.className='fb '+(ok?'ok':'no');f.textContent=ok?'✓ 答對了！':'再算算看';};
+$('#modal').addEventListener('click',e=>{
+ if(e.target.id==='modal'){closeShop();return}
+ const b=e.target.closest('button');if(!b||!shop)return;
+ if(b.dataset.add){const d=+b.dataset.add;shop.tray[d]=(shop.tray[d]||0)+1;drawShop();return}
+ if(b.dataset.rem){const d=+b.dataset.rem;shop.tray[d]--;drawShop();return}
+ const g=b.dataset.go;
+ if(g==='close')closeShop();
+ else if(g==='ask'){shop.step='ask';drawShop();$('#a1').focus()}
+ else if(g==='back'){shop.step='pay';drawShop()}
+ else if(g==='short'){const ans=shop.p-shop.W,ok=val('#a1')===ans;mark('#f1',ok);
+  if(ok){$('#f1').textContent=`✓ 答對了！還差 $${ans}，去完成小莓的願望賺錢吧！`;b.remove()}
+  else if(++shop.tries>=2){const hx=$('#hx');hx.hidden=false;hx.textContent=`提示：還差的錢 = 價錢 − 錢包裡的錢 = ${shop.p} − ${shop.W}`+(shop.tries>=4?` = ${ans}`:'')}}
+ else if(g==='check'){const X=trayT(),ch=X-shop.p,rem=shop.W-shop.p,o1=val('#a1')===ch,o2=val('#a2')===rem;mark('#f1',o1);mark('#f2',o2);
+  if(o1&&o2){for(const d of DEN)G.wallet[d]-=shop.tray[d]||0;addMoney(G.wallet,ch);G.bought.push(shop.k+':'+shop.i);shop.paid=X;shop.step='done';persist();drawWallet();drawShop();toast('買到新東西了！')}
+  else if(++shop.tries>=2){const hx=$('#hx');hx.hidden=false;hx.innerHTML=`提示：<br>找的錢 = 拿出的錢 − 價錢 = ${X} − ${shop.p}${shop.tries>=4?` = ${ch}`:''}<br>剩下的錢 = 原本的錢 − 價錢 = ${shop.W} − ${shop.p}${shop.tries>=4?` = ${rem}`:''}`}}
+ else if(g==='wear'){const {k,i}=shop;closeShop();push();if(k==='acc'){if(!S.acc.includes(i))S.acc.push(i)}else{S[k]=i;if(k==='bottom'&&one(S))S.top=0}draw(true)}
+});
+$('#modal').addEventListener('keydown',e=>{if(e.key==='Escape')closeShop();if(e.key==='Enter'&&e.target.tagName==='INPUT'){const b=$('#sheet [data-go="check"],#sheet [data-go="short"]');b&&b.click()}});
+$('#wallet').addEventListener('click',()=>{shop=null;const W=total(G.wallet);$('#sheet').innerHTML=`<h2 id="mt" style="font-size:22px;margin:0 0 6px">我的錢包</h2><p style="margin:0">一共有 <b>$${W}</b></p><div class="purse">${DEN.filter(d=>G.wallet[d]>0).map(d=>`<span class="cbtn" style="border:2px solid var(--line);border-radius:999px">${coin(d)}<span>× ${G.wallet[d]}</span></span>`).join('')||'空空的'}</div><p style="font-size:14px;color:var(--soft)">完成小莓的願望就能賺錢：每做到一項 $15，全部做到再加 $10。</p><div class="mbtns"><button type="button" class="pri" id="wclose">好</button></div>`;$('#modal').hidden=false;$('#wclose').onclick=()=>{$('#modal').hidden=true};$('#wclose').focus()});
+draw(false);drawLooks();
+}
+</script>
+</body>
+</html>
