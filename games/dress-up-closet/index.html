@@ -71,6 +71,7 @@ button:disabled{opacity:.45;cursor:default}
 .who{font-size:13px;color:var(--soft)}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .chips li{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line)}
+.job{font-size:13px;font-weight:700;background:var(--acc);color:#3a1630;border-radius:999px;padding:1px 9px}
 .chips li.ok{background:var(--teal);color:var(--on);border-color:var(--teal)}
 .req button{justify-self:start}.rq-res{margin:0;font-size:17px}.stars{color:#f2a100;letter-spacing:2px}
 .it{position:relative}.it.lock svg{opacity:.45}
@@ -196,7 +197,11 @@ const TOPS=[
  {n:'高領毛衣',d:c=>longSleeve(c)+`<g stroke="${sh(c,-.2)}" stroke-width="24">${sym('M147 282 L147 294')}</g><path d="${TORSO}" fill="${c}"/><path d="M165 282 L235 282 L235 294 L165 294Z" fill="${sh(c,-.2)}"/><rect x="185" y="160" width="30" height="20" rx="7" fill="${sh(c,-.2)}"/><g stroke="${sh(c,-.12)}" stroke-width="2">${sym('M185 200 L180 270')}<path d="M200 200 L200 270"/></g>`},
  {n:'襯衫',d:c=>`<g fill="${c}">${sym(shortSleeve)}<path d="${TORSO}"/></g><g fill="#fff" stroke="${sh(c,-.3)}" stroke-width="1.5">${sym('M186 172 L200 192 L180 198Z')}</g><path d="M200 192 L200 292" stroke="${sh(c,-.25)}" stroke-width="2"/>${dots([[200,210],[200,232],[200,254],[200,276]],3,sh(c,-.35))}`},
  {n:'帽T',d:c=>`<path d="M166 182 Q200 156 234 182 Q200 200 166 182Z" fill="${sh(c,-.25)}"/>`+longSleeve(c)+`<path d="${TORSO}" fill="${c}"/><path d="M176 248 L224 248 L230 280 L170 280Z" fill="${sh(c,-.15)}"/><g stroke="#fff" stroke-width="2.5" stroke-linecap="round">${sym('M192 186 L190 214')}</g>`},
- {n:'公主洋裝',one:true,d:c=>`<g fill="${sh(c,.15)}"><circle cx="163" cy="187" r="15"/><circle cx="237" cy="187" r="15"/></g><path d="M162 176 Q200 168 238 176 L230 262 L170 262Z" fill="${c}"/><path d="M170 258 L126 380 Q200 398 274 380 L230 258Z" fill="${c}"/><path d="M130 372 Q148 384 165 376 Q183 388 200 378 Q217 388 235 376 Q252 384 270 372" stroke="${sh(c,.5)}" stroke-width="4" fill="none"/><rect x="168" y="252" width="64" height="10" rx="5" fill="${sh(c,-.25)}"/><circle cx="200" cy="257" r="7" fill="${sh(c,-.35)}"/>`}
+ {n:'公主洋裝',one:true,d:c=>`<g fill="${sh(c,.15)}"><circle cx="163" cy="187" r="15"/><circle cx="237" cy="187" r="15"/></g><path d="M162 176 Q200 168 238 176 L230 262 L170 262Z" fill="${c}"/><path d="M170 258 L126 380 Q200 398 274 380 L230 258Z" fill="${c}"/><path d="M130 372 Q148 384 165 376 Q183 388 200 378 Q217 388 235 376 Q252 384 270 372" stroke="${sh(c,.5)}" stroke-width="4" fill="none"/><rect x="168" y="252" width="64" height="10" rx="5" fill="${sh(c,-.25)}"/><circle cx="200" cy="257" r="7" fill="${sh(c,-.35)}"/>`},
+ {n:'醫生白袍',d:c=>`<path d="${TORSO}" fill="${c}"/>`+longSleeve('#f7f8fc')+`<g stroke="#cfd4de" stroke-width="2" fill="none">${sym('M160 290 L146 294')}</g><path d="M158 176 Q172 172 186 174 L200 214 L214 174 Q228 172 242 176 L250 348 L150 348Z" fill="#f7f8fc" stroke="#cfd4de" stroke-width="2"/><path d="M186 174 L200 214 L214 174" fill="${c}"/><g stroke="#cfd4de" stroke-width="2" fill="none">${sym('M186 174 L178 214')}<path d="M200 214 L200 348"/></g><rect x="212" y="228" width="20" height="22" rx="3" fill="none" stroke="#cfd4de" stroke-width="2"/><path d="M218 220 L218 232" stroke="#4d96ff" stroke-width="3" stroke-linecap="round"/>${dots([[205,250],[205,280],[205,310]],2.6,'#cfd4de')}`},
+ {n:'廚師服',d:c=>longSleeve('#ffffff')+`<g stroke="#d6dbe3" stroke-width="24">${sym('M147 284 L147 292')}</g><path d="${TORSO}" fill="#ffffff" stroke="#d6dbe3" stroke-width="2"/><path d="M184 172 L216 172 L200 196Z" fill="${c}"/>${dots([[190,214],[190,240],[190,266],[210,214],[210,240],[210,266]],3.5,'#8a8a99')}`},
+ {n:'消防衣',d:c=>longSleeve(c)+`<g stroke="#f6e05e" stroke-width="24">${sym('M150 262 L148 272')}</g><path d="${TORSO}" fill="${c}"/><rect x="163" y="246" width="74" height="9" fill="#f6e05e"/><rect x="164" y="255" width="72" height="4" fill="#d9dde3"/><rect x="165" y="274" width="70" height="9" fill="#f6e05e"/><path d="M200 178 L200 294" stroke="${sh(c,-.3)}" stroke-width="3"/><rect x="188" y="172" width="24" height="14" rx="4" fill="${sh(c,-.25)}"/>`},
+ {n:'反光背心',d:c=>`<g fill="#f2f2f5">${sym(shortSleeve)}<path d="${TORSO}"/></g><path d="M166 178 L182 176 Q200 204 218 176 L234 178 L236 294 L164 294Z" fill="${c}"/><g fill="#e3e6eb"><rect x="166" y="236" width="68" height="8"/><rect x="165" y="266" width="70" height="8"/></g>`}
 ];
 
 const HIP=c=>`<path d="M164 284 L236 284 L238 320 L162 320Z" fill="${c}"/>`;
@@ -227,7 +232,11 @@ const ACC=[
  {n:'項鍊',vb:'174 168 52 36',d:a=>`<path d="M184 176 Q200 198 216 176" stroke="#f2c14e" stroke-width="2.5" fill="none"/><path d="M200 188 l6 6 l-6 7 l-6 -7Z" fill="${a}"/>`},
  {n:'斜背包',vb:'140 172 100 146',d:a=>`<path d="M232 180 L176 288" stroke="${sh(a,-.3)}" stroke-width="4"/><rect x="150" y="282" width="38" height="30" rx="7" fill="${a}"/><path d="M150 292 Q169 302 188 292" stroke="${sh(a,-.3)}" stroke-width="2" fill="none"/><circle cx="169" cy="298" r="3" fill="#ffd23f"/>`},
  {n:'耳機',vb:'132 32 136 104',d:a=>`<path d="M146 112 Q146 40 200 40 Q254 40 254 112" stroke="#3a3348" stroke-width="7" fill="none"/>${both('M138 100 Q138 96 142 96 L154 96 L154 130 L142 130 Q138 130 138 126Z',a)}`},
- {n:'星星魔杖',vb:'238 228 60 84',d:a=>`<path d="M254 304 L282 252" stroke="${sh(a,-.3)}" stroke-width="6" stroke-linecap="round"/><path d="M254 304 L282 252" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M284 232 L289 244 L302 245 L292 253 L295 266 L284 259 L273 266 L276 253 L266 245 L279 244Z" fill="#ffd23f" stroke="${a}" stroke-width="2" stroke-linejoin="round"/>`}
+ {n:'星星魔杖',vb:'238 228 60 84',d:a=>`<path d="M254 304 L282 252" stroke="${sh(a,-.3)}" stroke-width="6" stroke-linecap="round"/><path d="M254 304 L282 252" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M284 232 L289 244 L302 245 L292 253 L295 266 L284 259 L273 266 L276 253 L266 245 L279 244Z" fill="#ffd23f" stroke="${a}" stroke-width="2" stroke-linejoin="round"/>`},
+ {n:'聽診器',vb:'170 166 60 90',d:()=>`<g stroke="#3a3348" stroke-width="3" fill="none" stroke-linecap="round"><path d="M182 176 Q176 220 196 238"/><path d="M218 176 Q224 220 204 238"/></g><circle cx="200" cy="244" r="7" fill="#c9ced6" stroke="#8a8a99" stroke-width="2"/>`},
+ {n:'廚師帽',vb:'140 0 120 76',d:()=>`${dots([[172,36],[200,24],[228,36],[186,30],[214,30]],22,'#fff')}<g fill="none" stroke="#d6dbe3" stroke-width="2"><path d="M154 44 Q150 14 180 14 Q190 0 210 6 Q232 4 240 22 Q256 30 246 50"/></g><rect x="160" y="48" width="80" height="20" rx="5" fill="#fff" stroke="#d6dbe3" stroke-width="2"/>`},
+ {n:'消防帽',vb:'126 32 148 76',d:()=>`<path d="M146 94 Q146 40 200 40 Q254 40 254 94Z" fill="#d1345b"/><path d="M200 42 L200 92" stroke="#a8243f" stroke-width="6"/><path d="M134 92 Q200 84 266 92 L270 102 Q200 94 130 102Z" fill="#a8243f"/><path d="M192 56 L208 56 L208 70 Q200 78 192 70Z" fill="#f2c94c"/>`},
+ {n:'工程安全帽',vb:'132 38 136 70',d:()=>`<path d="M150 96 Q150 46 200 46 Q250 46 250 96Z" fill="#ffd23f"/><path d="M200 48 L200 94" stroke="#e0a800" stroke-width="7"/><path d="M140 94 L260 94 L262 102 L138 102Z" fill="#e0a800"/>`}
 ];
 
 const stars=[[40,50],[90,120],[150,40],[330,70],[370,150],[260,30],[60,210],[350,250],[30,330],[300,200],[120,180]];
@@ -237,7 +246,9 @@ const BGS=[
  {n:'海邊',d:()=>`<rect width="400" height="500" fill="#9be3ff"/><circle cx="320" cy="90" r="40" fill="#ffd23f"/><rect y="300" width="400" height="100" fill="#3fb7d6"/><path d="M0 330 Q25 320 50 330 T100 330 T150 330 T200 330 T250 330 T300 330 T350 330 T400 330" stroke="#bff0ff" stroke-width="4" fill="none"/><path d="M0 392 Q100 372 200 390 T400 384 L400 500 L0 500Z" fill="#ffe3a3"/><path d="M58 450 l8 -14 l8 14Z" fill="#ff8a65"/>`},
  {n:'夜空',d:()=>`<rect width="400" height="500" fill="#1c1840"/>${dots(stars,2.5,'#fff7c2')}<circle cx="318" cy="96" r="34" fill="#fff4c4"/><circle cx="334" cy="84" r="30" fill="#1c1840"/><rect y="400" width="400" height="100" fill="#2c2660"/>`},
  {n:'伸展台',d:()=>`<rect width="400" height="500" fill="#2d1b3d"/><path d="M150 0 L250 0 L330 470 L70 470Z" fill="#fff" opacity=".12"/><ellipse cx="200" cy="470" rx="150" ry="26" fill="#5b3a74"/>${dots([[30,40],[80,40],[130,40],[270,40],[320,40],[370,40]],8,'#ffd23f')}`},
- {n:'糖果條紋',d:()=>`<rect width="400" height="500" fill="#fff0f6"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i*50}" width="25" height="500" fill="#ffc2dc"/>`).join('')}<rect y="410" width="400" height="90" fill="#c9b6ff"/>`}
+ {n:'糖果條紋',d:()=>`<rect width="400" height="500" fill="#fff0f6"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i*50}" width="25" height="500" fill="#ffc2dc"/>`).join('')}<rect y="410" width="400" height="90" fill="#c9b6ff"/>`},
+ {n:'餐廳廚房',d:()=>`<rect width="400" height="500" fill="#fff4e0"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*50} 150 L${i*50} 330" stroke="#ffe0b5" stroke-width="2"/>`).join('')}${[0,1,2,3].map(i=>`<path d="M0 ${150+i*60} L400 ${150+i*60}" stroke="#ffe0b5" stroke-width="2"/>`).join('')}<path d="M240 40 L380 40 L400 110 L220 110Z" fill="#c9ced6"/><rect x="0" y="330" width="400" height="16" fill="#8a8a99"/><rect x="0" y="346" width="400" height="74" fill="#b0b7c3"/><rect x="290" y="296" width="60" height="36" rx="6" fill="#4d96ff"/><rect x="40" y="306" width="46" height="26" rx="4" fill="#ff9f43"/><rect y="420" width="400" height="80" fill="#e8d5b5"/>`},
+ {n:'醫院',d:()=>`<rect width="400" height="500" fill="#e3f4f1"/><circle cx="330" cy="90" r="40" fill="#fff"/><path d="M322 62 L338 62 L338 82 L358 82 L358 98 L338 98 L338 118 L322 118 L322 98 L302 98 L302 82 L322 82Z" fill="#e5484d"/><rect x="30" y="70" width="90" height="110" rx="6" fill="#bde7ff" stroke="#fff" stroke-width="8"/><rect x="300" y="330" width="90" height="40" rx="8" fill="#fff"/><rect x="300" y="310" width="30" height="24" rx="6" fill="#cfe3df"/><path d="M306 370 L306 404 M384 370 L384 404" stroke="#8a8a99" stroke-width="5"/><rect y="404" width="400" height="96" fill="#cfe3df"/>`}
 ];
 
 const CATS=[
@@ -251,7 +262,7 @@ const CATS=[
 ];
 const DEF={skin:2,eyeC:'#2b1d2a',hair:0,hairC:'#5b3a29',face:0,top:0,topC:'#ff6fa8',bottom:0,bottomC:'#4d96ff',shoes:0,shoesC:'#ffffff',acc:[0],accC:'#ff4d6d',bg:0};
 
-const PRICE={hair:[0,35,40,45,60,0],face:[0,0,0,0,0,0],top:[0,0,55,45,65,120],bottom:[0,0,30,70,55],shoes:[0,75,48,32,0],acc:[0,99,28,42,36,58,85,110],bg:[0,40,60,80,100,50]};
+const PRICE={hair:[0,35,40,45,60,0],face:[0,0,0,0,0,0],top:[0,0,55,45,65,120,80,75,95,60],bottom:[0,0,30,70,55],shoes:[0,75,48,32,0],acc:[0,99,28,42,36,58,85,110,45,40,55,50],bg:[0,40,60,80,100,50,70,70]};
 const DEN=[100,50,10,5,1];
 const total=w=>DEN.reduce((a,d)=>a+d*(w[d]||0),0);
 const addMoney=(w,amt)=>{for(const d of DEN){const n=Math.floor(amt/d);w[d]=(w[d]||0)+n;amt-=n*d}};
@@ -270,6 +281,11 @@ const REQS=[
  {t:'今天是粉紅色日',c:[['粉紅色系上衣',s=>PINK.includes(s.topC)],['粉紅色系下身',s=>one(s)||PINK.includes(s.bottomC)],['戴蝴蝶結',s=>has(s,0)]]},
  {t:'去操場跑步',c:[['穿T恤',s=>s.top===0],['穿短褲',s=>bot(s,[2])],['穿運動鞋',s=>s.shoes===0]]},
  {t:'戴耳機聽音樂',c:[['戴耳機',s=>has(s,6)],['穿帽T',s=>s.top===4],['背景是糖果條紋',s=>s.bg===5]]},
+ {t:'當一日醫生',work:1,c:[['穿醫生白袍',s=>s.top===6],['戴聽診器',s=>has(s,8)],['在醫院',s=>s.bg===7]]},
+ {t:'當餐廳大廚',work:1,c:[['穿廚師服',s=>s.top===7],['戴廚師帽',s=>has(s,9)],['在餐廳廚房',s=>s.bg===6]]},
+ {t:'當勇敢的消防員',work:1,c:[['穿消防衣',s=>s.top===8],['戴消防帽',s=>has(s,10)],['穿長靴',s=>s.shoes===1]]},
+ {t:'當工地工程師',work:1,c:[['穿反光背心',s=>s.top===9],['戴工程安全帽',s=>has(s,11)],['穿長褲',s=>bot(s,[1])]]},
+ {t:'當老師上課',work:1,c:[['穿襯衫',s=>s.top===3],['穿長裙',s=>bot(s,[4])],['戴圓眼鏡',s=>has(s,2)]]},
  {t:'穿藍色系出門',c:[['藍色系上衣',s=>BLUE.includes(s.topC)],['穿長褲',s=>bot(s,[1])],['長直髮',s=>s.hair===0]]}
 ];
 let G={bought:[],wallet:{100:0,50:1,10:1,5:0,1:0},req:8,res:null};
@@ -358,14 +374,14 @@ function drawReq(){
  const el=$('#req');
  if(G.res){const R=G.res;el.innerHTML=`<div class="rq-top"><span class="who">小莓說</span><b>${R.msg}</b></div><p class="rq-res"><span class="stars">${'★'.repeat(R.n)}${'☆'.repeat(R.m-R.n)}</span> 得到 <b>$${R.pay}</b>，錢包現在有 <b>$${total(G.wallet)}</b></p><button type="button" class="pri" data-act="next">下一個願望</button>`;return}
  const q=REQS[G.req],ok=q.c.map(([,f])=>f(S));
- el.innerHTML=`<div class="rq-top"><span class="who">小莓的願望</span><b>${q.t}</b></div><ul class="chips">${q.c.map(([t],i)=>`<li class="${ok[i]?'ok':''}">${ok[i]?'✓':'○'} ${t}</li>`).join('')}</ul><button type="button" class="pri" data-act="show">給她看看</button>`;
+ el.innerHTML=`<div class="rq-top"><span class="who">${q.work?'工作任務':'小莓的願望'}</span><b>${q.t}</b>${q.work?'<span class="job">全部做到 $100</span>':''}</div><ul class="chips">${q.c.map(([t],i)=>`<li class="${ok[i]?'ok':''}">${ok[i]?'✓':'○'} ${t}</li>`).join('')}</ul><button type="button" class="pri" data-act="show">給她看看</button>`;
 }
 let bt;function bubble(m){const b=$('#bubble');b.textContent=m;b.hidden=false;clearTimeout(bt);bt=setTimeout(()=>b.hidden=true,2600)}
 $('#req').addEventListener('click',e=>{
  const a=e.target.closest('[data-act]');if(!a)return;
  if(a.dataset.act==='show'){
   const q=REQS[G.req],n=q.c.filter(([,f])=>f(S)).length,m=q.c.length;
-  const pay=n===0?5:n*15+(n===m?10:0);
+  const pay=n===0?5:q.work?n*25+(n===m?25:0):n*15+(n===m?10:0);
   const msg=n===m?'哇！我超喜歡！':n>=2?'還不錯耶，謝謝你！':n===1?'嗯……有一點點像。':'好像不是我想要的耶……';
   addMoney(G.wallet,pay);G.res={n,m,pay,msg};bubble(`${msg} +$${pay}`);draw(true);
  }else{let k;do{k=rnd(REQS.length)}while(k===G.req);G.req=k;G.res=null;draw(false)}
@@ -416,7 +432,7 @@ $('#modal').addEventListener('click',e=>{
  else if(g==='wear'){const {k,i}=shop;closeShop();push();if(k==='acc'){if(!S.acc.includes(i))S.acc.push(i)}else{S[k]=i;if(k==='bottom'&&one(S))S.top=0}draw(true)}
 });
 $('#modal').addEventListener('keydown',e=>{if(e.key==='Escape')closeShop();if(e.key==='Enter'&&e.target.tagName==='INPUT'){const b=$('#sheet [data-go="check"],#sheet [data-go="short"]');b&&b.click()}});
-$('#wallet').addEventListener('click',()=>{shop=null;const W=total(G.wallet);$('#sheet').innerHTML=`<h2 id="mt" style="font-size:22px;margin:0 0 6px">我的錢包</h2><p style="margin:0">一共有 <b>$${W}</b></p><div class="purse">${DEN.filter(d=>G.wallet[d]>0).map(d=>`<span class="cbtn" style="border:2px solid var(--line);border-radius:999px">${coin(d)}<span>× ${G.wallet[d]}</span></span>`).join('')||'空空的'}</div><p style="font-size:14px;color:var(--soft)">完成小莓的願望就能賺錢：每做到一項 $15，全部做到再加 $10。</p><div class="mbtns"><button type="button" class="pri" id="wclose">好</button></div>`;$('#modal').hidden=false;$('#wclose').onclick=()=>{$('#modal').hidden=true};$('#wclose').focus()});
+$('#wallet').addEventListener('click',()=>{shop=null;const W=total(G.wallet);$('#sheet').innerHTML=`<h2 id="mt" style="font-size:22px;margin:0 0 6px">我的錢包</h2><p style="margin:0">一共有 <b>$${W}</b></p><div class="purse">${DEN.filter(d=>G.wallet[d]>0).map(d=>`<span class="cbtn" style="border:2px solid var(--line);border-radius:999px">${coin(d)}<span>× ${G.wallet[d]}</span></span>`).join('')||'空空的'}</div><p style="font-size:14px;color:var(--soft)">完成小莓的願望就能賺錢：每做到一項 $15，全部做到再加 $10。工作任務獎金更多：每項 $25，全部做到再加 $25，一共 $100！</p><div class="mbtns"><button type="button" class="pri" id="wclose">好</button></div>`;$('#modal').hidden=false;$('#wclose').onclick=()=>{$('#modal').hidden=true};$('#wclose').focus()});
 draw(false);drawLooks();
 }
 </script>
